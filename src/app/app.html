@@ -1,0 +1,95 @@
+<div class="container">
+
+  <h1>Student Registration Form</h1>
+
+  <form [formGroup]="studentForm" (ngSubmit)="addStudent()">
+
+    <label>Name</label><br>
+    <input
+      type="text"
+      placeholder="Enter your name"
+      formControlName="name">
+    <br><br>
+
+    <label>Phone Number</label><br>
+    <input
+        type="tel"
+        placeholder="Enter your phone number"
+        formControlName="phone">
+
+    <br><br>
+
+
+    <label>Email</label><br>
+    <input
+        type="email"
+        placeholder="Enter your email"
+        formControlName="email">
+
+    <br><br>
+
+    <label>Age</label><br>
+    <input
+        type="number"
+        placeholder="Enter your age"
+        formControlName="age"
+        min="1"
+        max="120">
+
+    <br><br>
+    <label>Course</label><br>
+    <input
+        type="text"
+        placeholder="Enter your course name"
+        formControlName="course">
+      <br><br>
+
+    <button type="submit" >{{editIndex==-1 ? 'Add Student' : 'Update Student'}}</button>
+
+  </form>
+
+  <hr>
+
+  <h2>Student List</h2>
+
+  <table>
+
+    <tr>
+  <th>Name</th>
+  <th>Phone</th>
+  <th>Email</th>
+  <th>Age</th>
+  <th>Course</th>
+    </tr>
+    @for(student of students; track $index){
+
+    <tr>
+
+      <td>{{student.name}}</td>
+
+      <td>{{student.phone}}</td>
+
+      <td>{{student.email}}</td>
+
+      <td>{{student.age}}</td>
+
+      <td>{{student.course}}</td>
+      <td>
+
+<button (click)="editStudent($index)">
+
+Edit
+
+</button>
+<button (click)="deleteStudent($index)">
+        Delete
+    </button>
+
+
+</td>
+
+    </tr>
+  }
+  </table>
+
+</div>
